@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fb9ae2eb5fc142fcf6d35852267178cb",
+    "entities": [
+      {
+        "tableName": "dropoffs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `no_resi` TEXT NOT NULL, `kode_paket` TEXT NOT NULL, `nama_penerima` TEXT NOT NULL, `alamat_rumah` TEXT NOT NULL, `no_telp` TEXT, `catatan_lokasi` TEXT, `status_klaim` TEXT NOT NULL, `dropped_off_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noResi",
+            "columnName": "no_resi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kodePaket",
+            "columnName": "kode_paket",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaPenerima",
+            "columnName": "nama_penerima",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alamatRumah",
+            "columnName": "alamat_rumah",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noTelp",
+            "columnName": "no_telp",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "catatanLokasi",
+            "columnName": "catatan_lokasi",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "statusKlaim",
+            "columnName": "status_klaim",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "droppedOffAt",
+            "columnName": "dropped_off_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_dropoffs_no_resi",
+            "unique": false,
+            "columnNames": [
+              "no_resi"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_dropoffs_no_resi` ON `${TABLE_NAME}` (`no_resi`)"
+          },
+          {
+            "name": "index_dropoffs_nama_penerima",
+            "unique": false,
+            "columnNames": [
+              "nama_penerima"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_dropoffs_nama_penerima` ON `${TABLE_NAME}` (`nama_penerima`)"
+          },
+          {
+            "name": "index_dropoffs_dropped_off_at",
+            "unique": false,
+            "columnNames": [
+              "dropped_off_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_dropoffs_dropped_off_at` ON `${TABLE_NAME}` (`dropped_off_at`)"
+          }
+        ],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fb9ae2eb5fc142fcf6d35852267178cb')"
+    ]
+  }
+}
